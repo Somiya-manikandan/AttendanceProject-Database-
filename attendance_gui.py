@@ -3,7 +3,6 @@ import tkinter as tk
 from tkinter import messagebox
 from datetime import date
 
-# ---------------- DATABASE ---------------- #
 
 conn = sqlite3.connect("attendance.db")
 cursor = conn.cursor()
@@ -27,7 +26,7 @@ CREATE TABLE IF NOT EXISTS attendance (
 
 conn.commit()
 
-# ---------------- FUNCTIONS ---------------- #
+
 
 def add_student():
     name = name_entry.get()
@@ -79,20 +78,20 @@ def view_attendance():
         attendance_list.insert(tk.END, row)
 
 
-# ---------------- GUI ---------------- #
+
 
 root = tk.Tk()
 root.title("Simple Attendance System")
 root.geometry("650x550")
 root.configure(bg="#2E2E2E")   # Dark Grey Background
 
-# ----- Styles -----
+
 label_style = {"bg": "#2E2E2E", "fg": "white", "font": ("Arial", 14, "bold")}
 entry_style = {"bg": "#3E3E3E", "fg": "white", "insertbackground": "white"}
 button_style = {"bg": "#555555", "fg": "white", "activebackground": "#777777", "width": 20}
 listbox_style = {"bg": "#3E3E3E", "fg": "white", "width": 60}
 
-# Add Student Section
+
 tk.Label(root, text="Add Student", **label_style).pack(pady=10)
 
 name_entry = tk.Entry(root, **entry_style)
@@ -124,4 +123,5 @@ attendance_list.pack(pady=5)
 tk.Button(root, text="View Attendance", command=view_attendance, **button_style).pack(pady=5)
 
 root.mainloop()
+
 conn.close()
