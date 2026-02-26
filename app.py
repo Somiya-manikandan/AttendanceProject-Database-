@@ -2,7 +2,6 @@ import streamlit as st
 import sqlite3
 from datetime import date
 
-# ---------------- DATABASE ---------------- #
 
 conn = sqlite3.connect("attendance.db", check_same_thread=False)
 cursor = conn.cursor()
@@ -26,12 +25,9 @@ CREATE TABLE IF NOT EXISTS attendance (
 
 conn.commit()
 
-# ---------------- UI ---------------- #
 
 st.set_page_config(page_title="Attendance System", layout="centered")
 st.title("📘 Simple Attendance System")
-
-# -------- Add Student -------- #
 
 st.subheader("Add Student")
 
@@ -45,7 +41,6 @@ if st.button("Add Student"):
     else:
         st.error("Please enter student name")
 
-# -------- Show Students -------- #
 
 st.subheader("Student List")
 
@@ -54,7 +49,6 @@ students = cursor.fetchall()
 
 st.table(students)
 
-# -------- Mark Attendance -------- #
 
 st.subheader("Mark Attendance")
 
@@ -70,7 +64,6 @@ if st.button("Mark Attendance"):
     conn.commit()
     st.success("Attendance Marked Successfully!")
 
-# -------- Show Attendance -------- #
 
 st.subheader("Attendance Records")
 
@@ -81,5 +74,6 @@ cursor.execute("""
 """)
 
 attendance = cursor.fetchall()
+
 
 st.table(attendance)
